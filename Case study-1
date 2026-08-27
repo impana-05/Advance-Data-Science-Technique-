@@ -1,0 +1,142 @@
+print(" FOOD DELIVERY ORDER DECISION SYSTEM")
+order_amount = float(input("Enter order amount: ₹"))
+distance = float(input("Enter delivery distance (km): "))
+customer_type = input("Enter customer type (New/Regular/Premium): ").lower()
+customer_rating = float(input("Enter customer rating (1-5): "))
+restaurant_rating = float(input("Enter restaurant rating (1-5): "))
+preparation_time = int(input("Enter preparation time (minutes): "))
+payment_method = input("Enter payment method (UPI/Card/COD): ").lower()
+weather = input("Enter weather condition (Normal/Rain/Storm): ").lower()
+demand = input("Enter demand level (Low/Medium/High): ").lower()
+peak_hour = input("Is it peak hour? (Yes/No): ").lower()
+previous_cancellations = int(input("Enter previous cancellations: "))
+if distance <= 3:
+delivery_charge = 30
+elif distance <= 7:
+delivery_charge = 50
+elif distance <= 12:
+delivery_charge = 80
+else:
+delivery_charge = 120
+if weather == "rain":
+delivery_charge = delivery_charge + 20
+elif weather == "storm":
+delivery_charge = delivery_charge + 40
+discount = 0
+if customer_type == "premium":
+if order_amount >= 500:
+discount = 100
+elif order_amount >= 300:
+discount = 50
+elif customer_type == "regular":
+if order_amount >= 500:
+discount = 70
+elif order_amount >= 300:
+discount = 30
+elif customer_type == "new":
+if order_amount >= 300:
+discount = 50
+if payment_method == "upi" or payment_method == "card":
+if order_amount >= 500:
+discount = discount + 20
+priority_status = "Normal Delivery"
+if customer_type == "premium":
+if demand == "high" or peak_hour == "yes":
+priority_status = "Priority Delivery"
+elif customer_rating >= 4.5:
+if order_amount >= 500 and demand != "low":
+priority_status = "Priority Delivery"
+if previous_cancellations >= 4:
+cancellation_risk = "High"
+elif previous_cancellations >= 2:
+if customer_rating < 3.5:
+cancellation_risk = "High"
+else:
+cancellation_risk = "Medium"
+else:
+if customer_rating >= 4:
+cancellation_risk = "Low"
+else:
+cancellation_risk = "Medium"
+if restaurant_rating >= 4.5:
+if preparation_time <= 30:
+restaurant_status = "Excellent Restaurant"
+else:
+
+restaurant_status = "Good Restaurant"
+elif restaurant_rating >= 3.5:
+if preparation_time <= 40:
+restaurant_status = "Good Restaurant"
+else:
+restaurant_status = "Average Restaurant"
+else:
+restaurant_status = "Low Rated Restaurant"
+manual_review = "No"
+if restaurant_rating < 3:
+manual_review = "Yes"
+elif customer_rating < 2.5:
+manual_review = "Yes"
+elif previous_cancellations >= 5:
+manual_review = "Yes"
+elif weather == "storm" and distance > 10:
+manual_review = "Yes"
+elif order_amount >= 2000:
+manual_review = "Yes"
+if weather == "storm":
+if distance > 15:
+order_status = "Rejected"
+else:
+order_status = "Manual Review"
+elif restaurant_rating < 2.5:
+order_status = "Rejected"
+elif preparation_time > 90:
+order_status = "Rejected"
+elif cancellation_risk == "High" and customer_rating < 3:
+order_status = "Manual Review"
+elif previous_cancellations >= 5:
+order_status = "Manual Review"
+else:
+order_status = "Accepted"
+if order_status == "Rejected":
+order_category = "Order Rejected"
+elif order_status == "Manual Review":
+order_category = "Order Under Manual Review"
+else:
+if priority_status == "Priority Delivery":
+if cancellation_risk == "Low":
+order_category = "Premium Priority Order"
+else:
+order_category = "Priority Order"
+else:
+if cancellation_risk == "Low":
+order_category = "Safe Standard Order"
+else:
+order_category = "Standard Order"
+final_amount = order_amount + delivery_charge - discount
+if final_amount < 0:
+final_amount = 0
+print("\n")
+print(" FINAL ORDER REPORT")
+print("Order Amount : ₹", order_amount)
+print("Delivery Distance :", distance, "km")
+print("Customer Type :", customer_type.title())
+print("Customer Rating :", customer_rating)
+print("Restaurant Rating :", restaurant_rating)
+print("Preparation Time :", preparation_time, "minutes")
+print("Payment Method :", payment_method.upper())
+print("Weather Condition :", weather.title())
+print("Demand Level :", demand.title())
+print("Peak Hour :", peak_hour.title())
+
+print("Previous Cancellations:", previous_cancellations)
+print("----------------------------------------------")
+print("Order Status :", order_status)
+print("Delivery Charge : ₹", delivery_charge)
+print("Discount : ₹", discount)
+print("Priority Status :", priority_status)
+print("Cancellation Risk :", cancellation_risk)
+print("Restaurant Status :", restaurant_status)
+print("Manual Review :", manual_review)
+print("Final Order Category :", order_category)
+print("Final Payable Amount : ₹", final_amount)
+print(" END OF REPORT")
