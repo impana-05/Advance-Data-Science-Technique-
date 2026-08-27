@@ -1,0 +1,50 @@
+p_name= input("Enter patient name: ")
+request= [x.strip() for x in input("Enter requested departments: ").split(",")]
+available = [x.strip() for x in input("Enter available departments: ").split(",")]
+visited = [x.strip() for x in input("Enter previously visited departments: ").split(",")]
+preferred_doctors = [x.strip() for x in input("Enter preferred doctors: ").split(",")]
+available_doctors = [x.strip() for x in input("Enter available doctors: ").split(",")]
+emergency = [x.strip() for x in input("Enter emergency departments: ").split(",")]
+r= set(request)
+a= set(available)
+v= set(visited)
+e= set(emergency)
+available_depts = list(r & a)
+unavailable_depts = list(r - a)
+visited_before = list(r & v)
+urgent_depts = list(r & e)
+duplicates = []
+for dept in request:
+    if request.count(dept) > 1:
+        duplicates.append(dept)
+doctor_match = list(set(preferred_doctors) & set(available_doctors))
+first_department = request[0] if request else "None"
+department_slice = request[:2]
+if urgent_depts:
+    recommended = urgent_depts[0]
+    status = "Immediate Attention Required"
+elif available_depts:
+    recommended = available_depts[0]
+    if doctor_match:
+        status = "Appointment Confirmed"
+    else:
+        status = "Department Available, Doctor Unavailable"
+else:
+    recommended = "None"
+    status = "Appointment Not Available"
+if recommended in a:
+    recommendation = "Recommended department is available"
+else:
+    recommendation = "Recommended department is unavailable"
+all_departments = list(r|a)
+print("Patient Name          :", p_name)
+print("Requested Departments :", request)
+print("Available Departments :", available_depts)
+print("Unavailable           :", unavailable_depts)
+print("Previously Visited    :", visited_before)
+print("Emergency Departments :", urgent_depts)
+print("Duplicate Requests    :", duplicates)
+print("Matching Doctors      :", doctor_match)
+print("Recommended           :", recommended)
+print("Status                :", status)
+print("All Unique Departments:", all_departments)
